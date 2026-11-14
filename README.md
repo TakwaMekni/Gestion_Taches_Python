@@ -27,3 +27,9 @@ Ce projet consiste à développer une application Python simple permettant de g�
 2. Ouvrir le fichier `main.py`.
 3. Cliquer sur le bouton **Run Python File**.
 4. Utiliser le menu dans le terminal.
+
+## 6. Exemple d'utilisation
+1. Choisir l'option 1 pour ajouter une tâche.
+2. Saisir le titre de la tâche.
+3. Choisir l'option 2 pour afficher les tâches.
+4. Choisir l'option 3 pour rechercher une tache par mot-clé.
