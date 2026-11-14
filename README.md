@@ -33,3 +33,7 @@ Ce projet consiste à développer une application Python simple permettant de g�
 2. Saisir le titre de la tâche.
 3. Choisir l'option 2 pour afficher les tâches.
 4. Choisir l'option 3 pour rechercher une tache par mot-clé.
+
+## Réalisation du projet
+
+Projet réalisé en binome dans le cadre du module Outils collaboratifs avec Git et GitHub.
