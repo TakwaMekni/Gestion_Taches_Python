@@ -1,3 +1,4 @@
+
 # Application de gestion des tâches
 
 taches = []
@@ -35,12 +36,38 @@ def rechercher_tache():
 
     for tache in taches:
         if mot_cle in tache["titre"].lower():
-            print(str(tache["numero"]) + ". " + tache["titre"]
-                  + " - " + tache["statut"])
+            print(str(tache["numero"]) + ". " + tache["titre"])
             trouve = True
 
     if not trouve:
         print("Aucune tâche trouvée.")
+
+
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tâche à modifier.")
+        return
+
+    afficher_taches()
+
+    try:
+        numero = int(input("Entrez le numéro de la tâche à modifier : "))
+    except ValueError:
+        print("Erreur : veuillez entrer un numéro valide.")
+        return
+
+    for tache in taches:
+        if tache["numero"] == numero:
+            nouveau_titre = input("Entrez le nouveau titre : ").strip()
+
+            if nouveau_titre == "":
+                print("Erreur : le titre ne peut pas être vide.")
+            else:
+                tache["titre"] = nouveau_titre
+                print("Tâche modifiée avec succès !")
+            return
+
+    print("Aucune tâche ne correspond à ce numéro.")
 
 
 def supprimer_tache():
@@ -57,6 +84,7 @@ def supprimer_tache():
         return
 
     tache_trouvee = None
+
     for tache in taches:
         if tache["numero"] == numero:
             tache_trouvee = tache
@@ -72,8 +100,10 @@ def supprimer_tache():
 
     if confirmation == "o":
         taches.remove(tache_trouvee)
+
         for index, tache in enumerate(taches, start=1):
             tache["numero"] = index
+
         print("Tâche supprimée avec succès !")
     else:
         print("Suppression annulée.")
@@ -105,13 +135,15 @@ def marquer_comme_terminee():
 
 
 # Menu principal
+
 while True:
     print("\n=== GESTION DES TÂCHES ===")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
-    print("4. Supprimer une tâche")
-    print("5. Marquer une tâche comme terminée")
+    print("4. Modifier une tâche")
+    print("5. Supprimer une tâche")
+    print("6. Marquer une tâche comme terminée")
     print("0. Quitter")
 
     choix = input("Votre choix : ")
@@ -123,8 +155,10 @@ while True:
     elif choix == "3":
         rechercher_tache()
     elif choix == "4":
-        supprimer_tache()
+        modifier_tache()
     elif choix == "5":
+        supprimer_tache()
+    elif choix == "6":
         marquer_comme_terminee()
     elif choix == "0":
         print("Merci d'avoir utilisé notre application !")
